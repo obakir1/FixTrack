@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Requests – FixTrack</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/list.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">FixTrack</a>
+      <nav id="nav" class="nav" aria-label="Main"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Maintenance requests</h1>
+      <a class="button" href="new.html">Report an issue</a>
+    </div>
+
+    <form id="filters" class="filters card" role="search">
+      <div class="field field-search">
+        <label for="q">Search</label>
+        <input id="q" name="q" type="search" maxlength="100" placeholder="Keyword in title or description">
+      </div>
+      <div class="field">
+        <label for="status">Status</label>
+        <select id="status" name="status"></select>
+      </div>
+      <div class="field">
+        <label for="building">Building</label>
+        <select id="building" name="building"></select>
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" name="category"></select>
+      </div>
+      <div class="field">
+        <label for="priority">Priority</label>
+        <select id="priority" name="priority"></select>
+      </div>
+      <div class="filter-actions">
+        <button type="submit">Search</button>
+        <button type="button" id="clear" class="secondary">Clear</button>
+      </div>
+    </form>
+
+    <p id="summary" class="summary" aria-live="polite"></p>
+    <ul id="results" class="request-list"></ul>
+  </main>
+</body>
+</html>
