@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in – FixTrack</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/login.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">FixTrack</a>
+      <nav id="nav" class="nav" aria-label="Main"></nav>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <h1>Log in</h1>
+    <form id="login-form" class="card form">
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required>
+        <p id="error-username" class="field-error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <p id="error-password" class="field-error" aria-live="polite"></p>
+      </div>
+      <p id="form-error" class="field-error" aria-live="polite"></p>
+      <button type="submit">Log in</button>
+    </form>
+
+    <section class="card demo-users">
+      <h2>Demo users</h2>
+      <p>Password for all: <code>demo1234</code></p>
+      <ul>
+        <li><code>student1</code>: requester</li>
+        <li><code>staff1</code>: requester</li>
+        <li><code>maint1</code>: maintenance (can update status)</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
