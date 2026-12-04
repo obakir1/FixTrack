@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report an issue – FixTrack</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/new.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">FixTrack</a>
+      <nav id="nav" class="nav" aria-label="Main"></nav>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <h1>Report an issue</h1>
+
+    <p id="login-needed" class="notice" hidden>
+      Please <a href="login.html?next=new.html">log in</a> to report an issue.
+    </p>
+
+    <form id="new-form" class="card form">
+      <div class="field">
+        <label for="title">Title <span class="required">(required)</span></label>
+        <input id="title" name="title" type="text" required aria-describedby="error-title count-title">
+        <p class="field-help"><span id="count-title"></span></p>
+        <p id="error-title" class="field-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="building">Building <span class="required">(required)</span></label>
+          <select id="building" name="building" required aria-describedby="error-building"></select>
+          <p id="error-building" class="field-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="category">Category <span class="required">(required)</span></label>
+          <select id="category" name="category" required aria-describedby="error-category"></select>
+          <p id="error-category" class="field-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="priority">Priority <span class="required">(required)</span></label>
+          <select id="priority" name="priority" required aria-describedby="error-priority"></select>
+          <p id="error-priority" class="field-error" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="5"
+                  aria-describedby="urgent-hint error-description count-description"></textarea>
+        <p class="field-help">
+          <span id="urgent-hint" hidden></span>
+          <span id="count-description"></span>
+        </p>
+        <p id="error-description" class="field-error" aria-live="polite"></p>
+      </div>
+
+      <p id="form-error" class="field-error" aria-live="polite"></p>
+      <button type="submit">Submit request</button>
+    </form>
+  </main>
+</body>
+</html>
