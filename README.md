@@ -22,6 +22,18 @@ npm run reset        # DELETE all data and re-seed
 
 Environment variables (optional): `PORT` (default 3000), `FIXTRACK_DB` (path to the database file).
 
+## Tests
+
+```bash
+npm test
+```
+
+Uses Node's built-in test runner (no extra packages). `tests/validation.test.js` checks every rule
+at its boundaries; `tests/api.test.js` starts the real server on a free port with a temporary
+database (your `data/fixtrack.db` is never touched) and walks through J1, J2 and J3, including
+401/403/400/404 cases and stopping and restarting the server to prove data persists.
+The test output is good evidence for the report.
+
 ### Demo users (password `demo1234` for all)
 
 | Username | Role |
