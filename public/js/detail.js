@@ -9,8 +9,8 @@ const params = new URLSearchParams(location.search);
 const id = params.get('id');
 let statuses = [];
 
-function showFlash(message, kind = 'success') {
-  flash.textContent = message;
+function showFlash(message, kind = 'success', ...extra) {
+  flash.replaceChildren(message, ...extra);
   flash.className = `notice ${kind}`;
   flash.hidden = !message;
 }
@@ -97,7 +97,10 @@ function render(r) {
 
 async function init() {
   renderNav();
-  if (params.get('created')) showFlash('Your request was submitted.');
+  if (params.get('created')) {
+    showFlash('Your request was submitted with status Open. ', 'success',
+      el('a', { href: 'index.html' }, 'See it in the request list'));
+  }
   if (!id) {
     root.replaceChildren(el('p', { class: 'notice error' }, 'No request selected.'));
     return;
