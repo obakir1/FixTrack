@@ -9,6 +9,7 @@
     "start": "node server/index.js",
     "seed": "node server/seed.js",
     "reset": "node server/seed.js --reset",
+    "db": "node server/query.js",
     "test": "node --test"
   },
   "engines": {
