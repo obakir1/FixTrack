@@ -30,6 +30,13 @@ const SAMPLE_REQUESTS = [
     'One chair near the window has a broken leg.', 'student1', 2, []],
   ['Flickering lights in corridor', 'B4', 'Electrical', 'Medium',
     'Lights on the second floor corridor flicker all day.', 'staff1', 1, []],
+  ['Wi-Fi not working in room 210', 'B2', 'IT/Projector', 'Medium',
+    'Laptops cannot connect to the campus network in room 210 since Monday.', 'staff1', 5, []],
+  ['Whiteboard coming off the wall', 'B2', 'Furniture', 'High',
+    'The whiteboard in room 105 is hanging from one bracket and could fall.', 'student1', 2.5,
+    [['In Progress', 'Area taped off; carpenter booked for tomorrow.']]],
+  ['Power socket sparking', 'B6', 'Electrical', 'Urgent',
+    'The wall socket next to the printer in the staff office sparks when anything is plugged in.', 'staff1', 0.5, []],
 ];
 
 export function seedIfEmpty() {

@@ -57,7 +57,7 @@ describe('J1 browse / discover', () => {
     const res = await call('GET', '/api/requests');
     assert.equal(res.status, 200);
     assert.equal(res.body.count, res.body.requests.length);
-    assert.equal(res.body.count, 5);
+    assert.equal(res.body.count, 8);
     const dates = res.body.requests.map((r) => r.created_at);
     assert.deepEqual(dates, [...dates].sort().reverse());
   });
@@ -167,7 +167,7 @@ describe('J2 create / submit', () => {
 
   test('rejected requests are not saved', async () => {
     const res = await call('GET', '/api/requests');
-    assert.equal(res.body.count, 5);
+    assert.equal(res.body.count, 8);
   });
 
   let created;
