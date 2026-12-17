@@ -127,7 +127,10 @@ label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
   .request-list { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* Search box and buttons on the first row, the four filters on the second row. */
 @media (min-width: 1000px) {
-  .filters { grid-template-columns: 2fr repeat(4, 1fr) auto; }
-  .field-search, .filter-actions { grid-column: auto; }
+  .filters { grid-template-columns: repeat(4, 1fr); }
+  .field-search { grid-column: 1 / 4; grid-row: 1; }
+  .filter-actions { grid-column: 4; grid-row: 1; }
+  .filter-actions button { flex: 1; }
 }
