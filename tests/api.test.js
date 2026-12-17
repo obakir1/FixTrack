@@ -97,6 +97,14 @@ describe('J1 browse / discover', () => {
     assert.equal(res.body.count, 0);
   });
 
+  test('filter values ignore letter case (?status=open&building=B2)', async () => {
+    const lower = await call('GET', '/api/requests?status=open&building=b4');
+    const exact = await call('GET', '/api/requests?status=Open&building=B4');
+    assert.equal(lower.status, 200);
+    assert.ok(lower.body.count > 0);
+    assert.deepEqual(lower.body, exact.body);
+  });
+
   test('unknown filter values -> 400 with per-field errors', async () => {
     const res = await call('GET', '/api/requests?status=Closed&building=Z9');
     assert.equal(res.status, 400);

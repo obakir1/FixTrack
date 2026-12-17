@@ -54,6 +54,9 @@ test('filters: empty means no filter, unknown values are errors', () => {
   assert.equal(validateFilters({ status: '' }).valid, true);
   assert.equal(validateFilters({ status: 'In Progress', building: 'B2' }).valid, true);
   assert.ok(validateFilters({ status: 'Closed' }).errors.status);
+  assert.equal(validateFilters({ status: 'open', building: 'b2' }).filters.status, 'Open', 'case-insensitive');
+  assert.equal(validateFilters({ status: 'in progress' }).filters.status, 'In Progress');
+  assert.equal(validateFilters({ building: 'b2' }).filters.building, 'B2');
   assert.ok(validateFilters({ building: ['B1', 'B2'] }).errors.building, 'repeated parameter');
   assert.ok(validateFilters({ q: 'x'.repeat(101) }).errors.q);
 });

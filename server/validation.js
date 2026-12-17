@@ -96,11 +96,16 @@ export function validateFilters(query) {
     ['category', 'Category', CATEGORIES],
     ['priority', 'Priority', PRIORITIES],
   ];
+  // Filter values ignore letter case (?status=open works like ?status=Open); the stored,
+  // correctly-cased value is what goes into the query.
   for (const [key, label, list] of choices) {
     const value = input[key];
     if (value === undefined || value === '') continue;
-    if (typeof value !== 'string' || !list.includes(value)) errors[key] = `${label} ${oneOf(list)}`;
-    else filters[key] = value;
+    const match = typeof value === 'string'
+      ? list.find((allowed) => allowed.toLowerCase() === value.trim().toLowerCase())
+      : undefined;
+    if (!match) errors[key] = `${label} ${oneOf(list)}`;
+    else filters[key] = match;
   }
 
   return { valid: Object.keys(errors).length === 0, errors, filters };
