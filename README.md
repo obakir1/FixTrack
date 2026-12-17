@@ -18,6 +18,8 @@ sample requests. Other commands:
 ```bash
 npm run seed         # add demo data if the database is empty
 npm run reset        # DELETE all data and re-seed
+npm run db           # show the requests and status_updates tables (read-only)
+npm run db -- "SELECT * FROM requests WHERE id = 3"
 ```
 
 Environment variables (optional): `PORT` (default 3000), `FIXTRACK_DB` (path to the database file).
@@ -52,6 +54,7 @@ server/
   validation.js     allowed values + every validation rule (single source of truth)
   auth.js           password hashing, login tokens, requireLogin / requireRole middleware
   seed.js           demo users and sample requests
+  query.js          read-only database queries for evidence (npm run db)
   routes/           auth.js, meta.js, requests.js
 public/
   index.html        J1 list, search and filters        (js/list.js)
@@ -73,7 +76,7 @@ All errors have the shape `{ "errors": { "<field>": "<message>" } }`.
 | `POST /api/auth/logout` | logged in | `204` |
 | `GET /api/auth/me` | logged in | `200 {user}` · `401` |
 | `GET /api/meta` | anyone | allowed values and length limits |
-| `GET /api/requests?q=&status=&building=&category=&priority=` | anyone | `200 {count, requests}` · `400` bad filter value |
+| `GET /api/requests?q=&status=&building=&category=&priority=` | anyone | `200 {count, requests}` · `400` bad filter value (values ignore case: `status=open` works) |
 | `GET /api/requests/:id` | anyone | `200` request + `history` · `404` |
 | `POST /api/requests` | logged in | `201` new record (status always `Open`) · `400` per-field errors · `401` |
 | `PATCH /api/requests/:id/status` `{status, note}` | maintenance | `200` updated record · `400` skip/backwards/no note · `401` · `403` · `404` |
@@ -88,8 +91,13 @@ Send the token as `Authorization: Bearer <token>`.
 
 ## Capturing evidence for the report
 
+Ready-made evidence for all three journeys (screenshots at phone and desktop width, HTTP
+requests/responses, database rows, restart proof) is in [`docs/evidence/`](docs/evidence/README.md).
+To capture it again yourself, follow the steps below.
+
 Start fresh with `npm run reset` and `npm start`. The curl examples use Git Bash. To view the
-database rows, use the `sqlite3` CLI or *DB Browser for SQLite* on `data/fixtrack.db`.
+database rows, run `npm run db -- "<SELECT ...>"` in a second terminal (or use the `sqlite3` CLI or
+*DB Browser for SQLite* on `data/fixtrack.db`).
 
 ```bash
 B=http://localhost:3000
@@ -99,11 +107,11 @@ S=$(login student1); M=$(login maint1)
 ```
 
 ### J1 Browse / discover
-1. Screenshot `index.html?status=Open&building=B3` (wide window, then narrow phone width).
-2. Same filter via the API: `curl -i "$B/api/requests?status=Open&building=B3"`. Show that `count`
+1. Screenshot `index.html?status=Open&building=B2` (wide window, then narrow phone width).
+2. Same filter via the API: `curl -i "$B/api/requests?status=open&building=B2"`. Show that `count`
    and the items match the cards on screen, in the same order.
-3. Click a card → screenshot the detail page; `curl -i $B/api/requests/3`.
-4. DB row: `SELECT * FROM requests WHERE id = 3;`
+3. Click a card → screenshot the detail page; `curl -i $B/api/requests/6`.
+4. DB row: `npm run db -- "SELECT * FROM requests WHERE id = 6"`
 
 ### J2 Create / submit
 1. Logged in as `student1`, open *Report an issue*; choose priority `Urgent` with a short
@@ -112,7 +120,7 @@ S=$(login student1); M=$(login maint1)
    `curl -i -H "Content-Type: application/json" -H "Authorization: Bearer $S" -d '{"title":"Hi","building":"X","priority":"Urgent"}' $B/api/requests` → `400` with per-field errors.
 3. Submit a valid request in the UI → screenshot the detail page ("Your request was submitted").
    Or via API: `curl -i ... -d '{"title":"Door lock broken","building":"B2","category":"Other","priority":"Urgent","description":"Main entrance door lock is jammed."}' $B/api/requests` → `201 Created`.
-4. DB row: `SELECT * FROM requests ORDER BY id DESC LIMIT 1;` (status is `Open`).
+4. DB row: `npm run db -- "SELECT * FROM requests ORDER BY id DESC LIMIT 1"` (status is `Open`).
 5. Restart proof: stop the server (Ctrl+C), `npm start` again, `curl $B/api/requests/<new id>` and
    reload the page → the record is still there.
 
@@ -123,8 +131,7 @@ S=$(login student1); M=$(login maint1)
    In the UI: log in as `maint1`, open the request, add a note and click *Mark as In Progress*.
 4. Going backwards: `-d '{"status":"Open","note":"reopen"}'` → `400`.
 5. Screenshot the detail view (history shows the note) and the list (new status + "Latest note").
-6. DB rows: `SELECT id, status, updated_at FROM requests WHERE id = 3;` and
-   `SELECT * FROM status_updates WHERE request_id = 3;`
+6. DB rows: `npm run db -- "SELECT id, status, updated_at FROM requests WHERE id = 3" "SELECT * FROM status_updates WHERE request_id = 3"`
 
 ## Note on OneDrive
 If the project folder is synced by OneDrive, pause syncing while the server runs (or move the
