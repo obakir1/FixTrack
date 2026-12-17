@@ -1,0 +1,21 @@
+# The UI submission above created request #9 (same as this curl would). Equivalent API call:
+$ curl -i -H "Content-Type: application/json" -H "Authorization: Bearer $S" -d '{"title":"Door lock broken (via API)","building":"B2","category":"Other","priority":"Urgent","description":"Main entrance door lock is jammed and will not open."}' http://localhost:3000/api/requests
+HTTP/1.1 201 Created
+Location: /api/requests/10
+Content-Type: application/json; charset=utf-8
+Content-Length: 325
+
+{
+  "id": 10,
+  "title": "Door lock broken (via API)",
+  "building": "B2",
+  "category": "Other",
+  "priority": "Urgent",
+  "description": "Main entrance door lock is jammed and will not open.",
+  "status": "Open",
+  "created_by": "Student One",
+  "created_at": "2026-12-17T12:00:51.455Z",
+  "updated_at": "2026-12-17T12:00:51.455Z",
+  "latest_note": null,
+  "history": []
+}

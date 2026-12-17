@@ -1,0 +1,11 @@
+wide (1280px)  page URL: /index.html?status=Open&building=B2
+  summary on screen: "1 request found"   API count: 1
+  cards on screen : [{"id":6,"title":"Wi-Fi not working in room 210","status":"Open"}]
+  API requests    : [{"id":6,"title":"Wi-Fi not working in room 210","status":"Open"}]
+  identical (same items, same order): true
+
+narrow (390px)  page URL: /index.html?status=Open&building=B2
+  summary on screen: "1 request found"   API count: 1
+  cards on screen : [{"id":6,"title":"Wi-Fi not working in room 210","status":"Open"}]
+  API requests    : [{"id":6,"title":"Wi-Fi not working in room 210","status":"Open"}]
+  identical (same items, same order): true

@@ -1,0 +1,11 @@
+Database file: data/fixtrack.db
+
+sqlite> SELECT id, title, status, updated_at FROM requests WHERE id = 3
+┌─────────┬────┬──────────────────────┬────────┬────────────────────────────┐
+│ (index) │ id │ title                │ status │ updated_at                 │
+├─────────┼────┼──────────────────────┼────────┼────────────────────────────┤
+│ 0       │ 3  │ 'AC too loud in lab' │ 'Open' │ '2026-12-14T12:00:48.036Z' │
+└─────────┴────┴──────────────────────┴────────┴────────────────────────────┘
+
+sqlite> SELECT * FROM status_updates WHERE request_id = 3
+(no rows)

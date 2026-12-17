@@ -1,0 +1,19 @@
+$ curl -i http://localhost:3000/api/requests/3
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Content-Length: 321
+
+{
+  "id": 3,
+  "title": "AC too loud in lab",
+  "building": "B3",
+  "category": "AC",
+  "priority": "Medium",
+  "description": "The air conditioner in lab 3.10 makes a loud rattling noise.",
+  "status": "Open",
+  "created_by": "Student One",
+  "created_at": "2026-12-14T12:00:48.036Z",
+  "updated_at": "2026-12-14T12:00:48.036Z",
+  "latest_note": null,
+  "history": []
+}

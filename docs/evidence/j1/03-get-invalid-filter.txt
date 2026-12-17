@@ -1,0 +1,10 @@
+$ curl -i "http://localhost:3000/api/requests?status=Closed"
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Content-Length: 74
+
+{
+  "errors": {
+    "status": "Status must be one of: Open, In Progress, Resolved"
+  }
+}

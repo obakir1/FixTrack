@@ -1,0 +1,15 @@
+Database file: data/fixtrack.db
+
+sqlite> SELECT id, status, updated_at FROM requests WHERE id = 3
+┌─────────┬────┬────────┬────────────────────────────┐
+│ (index) │ id │ status │ updated_at                 │
+├─────────┼────┼────────┼────────────────────────────┤
+│ 0       │ 3  │ 'Open' │ '2026-12-14T12:00:48.036Z' │
+└─────────┴────┴────────┴────────────────────────────┘
+
+sqlite> SELECT COUNT(*) AS history_rows FROM status_updates WHERE request_id = 3
+┌─────────┬──────────────┐
+│ (index) │ history_rows │
+├─────────┼──────────────┤
+│ 0       │ 0            │
+└─────────┴──────────────┘

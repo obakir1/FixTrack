@@ -1,0 +1,8 @@
+Database file: data/fixtrack.db
+
+sqlite> SELECT id, title, building, category, priority, status FROM requests WHERE status = 'Open' AND building = 'B2'
+┌─────────┬────┬─────────────────────────────────┬──────────┬────────────────┬──────────┬────────┐
+│ (index) │ id │ title                           │ building │ category       │ priority │ status │
+├─────────┼────┼─────────────────────────────────┼──────────┼────────────────┼──────────┼────────┤
+│ 0       │ 6  │ 'Wi-Fi not working in room 210' │ 'B2'     │ 'IT/Projector' │ 'Medium' │ 'Open' │
+└─────────┴────┴─────────────────────────────────┴──────────┴────────────────┴──────────┴────────┘

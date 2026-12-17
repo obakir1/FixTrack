@@ -1,0 +1,8 @@
+Database file: data/fixtrack.db
+
+sqlite> SELECT COUNT(*) AS total_requests FROM requests
+┌─────────┬────────────────┐
+│ (index) │ total_requests │
+├─────────┼────────────────┤
+│ 0       │ 8              │
+└─────────┴────────────────┘

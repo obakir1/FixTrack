@@ -1,0 +1,22 @@
+# $M = token of maint1 (role: maintenance)
+$ curl -i -X PATCH -H "Content-Type: application/json" -H "Authorization: Bearer $M" -d '{"status":"Resolved","note":"Done"}' http://localhost:3000/api/requests/3/status     # skip Open -> Resolved
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Content-Length: 82
+
+{
+  "errors": {
+    "status": "Status can only move forward one step: Open -> In Progress"
+  }
+}
+
+$ curl -i -X PATCH -H "Content-Type: application/json" -H "Authorization: Bearer $M" -d '{"status":"In Progress","note":""}' http://localhost:3000/api/requests/3/status     # missing note
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Content-Length: 38
+
+{
+  "errors": {
+    "note": "Note is required"
+  }
+}
